@@ -1,0 +1,247 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: transparent;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+
+.navbar.hidden {
+  transform: translateY(-100%);
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo img {
+  height: 70px;
+  width: auto;
+  cursor: pointer;
+}
+
+/* DESKTOP LINKS */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links button {
+  background: none;
+  border: none;
+  color: var(--cream);
+  font-family: 'Raleway', sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s;
+  padding: 0;
+}
+
+.nav-links button:hover { color: var(--gold); }
+
+.nav-btn {
+  font-family: 'Raleway', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dark);
+  background: var(--gold);
+  border: none;
+  padding: 12px 24px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.nav-btn:hover { background: var(--gold-light); }
+
+/* HIDDEN IN DESKTOP */
+.nav-btn-mobile { display: none; }
+.mobile-menu-header { display: none; }
+.mobile-social { display: none; }
+.hamburger { display: none; }
+.nav-overlay { display: none; }
+
+/* HAMBURGER */
+.hamburger {
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 1002;
+  position: relative;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--cream);
+  transition: all 0.3s;
+}
+
+.hamburger span.open:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger span.open:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.hamburger span.open:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ===================== */
+/* MOBILE                */
+/* ===================== */
+@media (max-width: 768px) {
+
+  .nav-container {
+    padding: 0 20px;
+  }
+
+  /* Ocultar links y botón desktop */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 100px 36px 40px;
+    gap: 0;
+    z-index: 1001;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+  }
+
+  /* Logo dentro del menu mobile */
+  .mobile-menu-header {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .mobile-logo {
+    height: 80px;
+    width: auto;
+  }
+
+  /* Links del menu */
+  .nav-links button {
+    font-size: 18px;
+    letter-spacing: 4px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    width: 100%;
+    text-align: left;
+    color: var(--cream);
+  }
+
+  .nav-links button:hover {
+    color: var(--gold);
+    padding-left: 8px;
+    transition: all 0.3s;
+  }
+
+  /* Boton reservar mobile */
+  .nav-btn-mobile {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    padding: 16px 0;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 24px;
+    text-align: center;
+    width: 100%;
+    transition: background 0.3s;
+  }
+
+  .nav-btn-mobile:hover {
+    background: var(--gold-light);
+  }
+
+  /* Redes sociales */
+  .mobile-social {
+    display: flex;
+    gap: 24px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    width: 100%;
+  }
+
+  .mobile-social a {
+    font-family: 'Raleway', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .mobile-social a:hover { color: var(--gold); }
+
+  /* Ocultar boton desktop */
+  .nav-btn { display: none; }
+
+  /* Mostrar hamburger */
+  .hamburger {
+    display: flex;
+    z-index: 1002;
+  }
+
+  /* Overlay */
+  .nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: transparent;
+  }
+
+  .nav-overlay.open {
+    display: block;
+  }
+}

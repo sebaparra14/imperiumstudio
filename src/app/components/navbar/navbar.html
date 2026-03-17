@@ -1,0 +1,43 @@
+<nav class="navbar" [class.scrolled]="isScrolled" [class.hidden]="isHidden">
+  <div class="nav-container">
+
+    <a class="nav-logo" (click)="scrollToSection('inicio')">
+      <img src="assets/imperium.png" alt="Imperium Studio">
+    </a>
+
+    <div class="nav-links" [class.open]="isMenuOpen">
+      <div class="mobile-menu-header">
+        <img src="assets/imperi.png" alt="Imperium Studio" class="mobile-logo">
+      </div>
+      <button (click)="scrollToSection('inicio')">Inicio</button>
+      <button (click)="scrollToSection('nosotros')">Nosotros</button>
+      <button (click)="scrollToSection('servicios')">Servicios</button>
+      <button (click)="scrollToSection('ubicacion')">Ubicación</button>
+
+      <a [href]="whatsappUrl" target="_blank" class="nav-btn-mobile" (click)="toggleMenu()">
+        Reservar cita
+      </a>
+      <div class="mobile-social">
+        <a href="#" target="_blank">ig</a>
+        <a href="#" target="_blank">fb</a>
+        <a href="#" target="_blank">tk</a>
+        <a [href]="whatsappUrl" target="_blank">wa</a>
+      </div>
+    </div>
+
+    <!-- Overlay oscuro -->
+    <div class="nav-overlay" [class.open]="isMenuOpen" (click)="toggleMenu()">
+    </div>
+
+    <a [href]="whatsappUrl" target="_blank" class="nav-btn">
+      Reservar cita
+    </a>
+
+    <button class="hamburger" (click)="toggleMenu()">
+      <span [class.open]="isMenuOpen"></span>
+      <span [class.open]="isMenuOpen"></span>
+      <span [class.open]="isMenuOpen"></span>
+    </button>
+
+  </div>
+</nav>

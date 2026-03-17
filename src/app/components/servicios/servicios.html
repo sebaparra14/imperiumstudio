@@ -1,0 +1,45 @@
+<section id="servicios" class="servicios">
+  <div class="servicios-grid-overlay"></div>
+
+  <div class="servicios-container">
+    <div class="servicios-header">
+      <h2 class="servicios-title">Nuestros Servicios</h2>
+      <p class="servicios-subtitle">
+        Descubre nuestra amplia gama de servicios premium de belleza y cuidado personal
+      </p>
+    </div>
+
+    <div class="carrusel-wrapper">
+      <button class="carrusel-btn prev" (click)="prev()">&#8592;</button>
+
+      <div class="carrusel-track" #track>
+        <div class="service-card" *ngFor="let cat of featuredServices">
+          <div class="card-img">
+            <img [src]="cat.image" [alt]="cat.name">
+          </div>
+          <div class="card-body">
+            <span class="card-icon">{{ cat.icon }}</span>
+            <h3 class="card-name">{{ cat.name }}</h3>
+            <p class="card-desc">{{ cat.desc }}</p>
+            <p class="card-price">S/ {{ cat.price }}.00</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="carrusel-btn next" (click)="next()">&#8594;</button>
+    </div>
+
+    <div class="carrusel-dots">
+      <span *ngFor="let dot of featuredServices; let i = index"
+            [class.active]="i === currentIndex"
+            (click)="goTo(i)">
+      </span>
+    </div>
+
+    <div class="servicios-footer">
+      <button class="btn-ver-todos" (click)="verTodos()">
+        Ver todos los servicios
+      </button>
+    </div>
+  </div>
+</section>
